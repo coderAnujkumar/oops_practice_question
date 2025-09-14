@@ -1,0 +1,354 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 Question 1\
+#include <iostream>\
+using namespace std;\
+class Student\{\
+  static int unique_id;\
+  string name;\
+  float score;\
+  int id;\
+  public:\
+    Student(string name,float score)\{\
+        this->name=name;\
+        this->score=score;\
+        id=++unique_id;\
+    \}\
+    void display()\{\
+        cout<<"Studnet ID: "<<unique_id<<"\\nName: "<<name<<"\\nscore: "<<score<<endl;\
+    \}\
+\};\
+int Student::unique_id=100;\
+int main()\
+\{\
+    Student a1("anuj",85.0);\
+    a1.display();\
+    Student a2("John Doe",70.5);\
+    a1.display();\
+    return 0;\
+\}\
+\
+Question 2\
+#include <iostream>\
+using namespace std;\
+class LibrraryBook\{\
+  string title;\
+  string author;\
+  double isbn;\
+  public:\
+    LibrraryBook(string title,string author,double isbn)\{\
+        this->title=title;\
+        this->author=author;\
+        this->isbn=isbn;\
+        cout<<"Book '"<<title<<"'by'"<<author<<"'with ISBN'"<<isbn<<"'created"<<endl;\
+    \}\
+    LibrraryBook(string title,string author)\{\
+        this->title=title;\
+        this->author=author;\
+        cout<<"Book"<<title<<"by"<<author<<endl;\
+    \}\
+    ~LibrraryBook()\{\
+        cout<<"Book"<<title<<"is being destroyed."<<endl;\
+    \}\
+\};\
+int main()\
+\{\
+    LibrraryBook book1("The Hobbit","J.R.R. Tolkien");\
+    LibrraryBook book2("C++ Primer","Stanley B. Lippman",978-0-321-71411-4);\
+    \
+    return 0;\
+\}\
+\
+Question 3\
+\
+#include <iostream>\
+using namespace std;\
+class Product\{\
+  string name;\
+  int ID;\
+  float price;\
+  public:\
+    Product(string name,int ID=0,float price=0.0)\{\
+        this->name=name;\
+        this->ID=ID;\
+        this->price=price;\
+    \}\
+    void display_details(int productnumber)\{\
+        \
+        cout<<"Product"<<productnumber<<":"<<name<<"(ID"<<ID<<", Price"<<"$"<<price<<endl;\
+    \}\
+\};\
+int main()\
+\{\
+    Product products[3]=\{Product("Laptop", 101, 1200.50),Product("Mouse", 102, 25.00),Product("Keyboard", 103, 75.75)\};\
+    for(int i=0;i<3;i++)\{\
+        products[i].display_details(i+1);\
+    \}\
+    return 0;\
+\}\
+\
+Question4\
+#include <iostream>\
+using namespace std;\
+class Calculator\{\
+  public:\
+    int add(int a,int b,double c=0)\{\
+        int temp=a+b+c;\
+        return temp;\
+    \}\
+    double add(double a,double b)\{\
+        double temp=a+b;\
+        return temp;\
+    \}\
+\};\
+int main()\
+\{\
+    Calculator cal;\
+    cout<<"Sum of 5 and 10 is:" <<cal.add(5,10)<<endl;\
+    cout<<"Sum of 5.5 and 10.5 is:" <<cal.add(5.5,10.5)<<endl;\
+    cout<<"Sum of 5 and 10 and 30.5 is:" <<cal.add(5,10,15.5)<<endl;\
+    \
+    return 0;\
+\}\
+Question 5\
+#include<iostream>\
+using namespace std;\
+class Vector2D\
+\{\
+ private:\
+ int a,b;	\
+ public:\
+ 	void set_data(int a,int b)\
+ 	\{\
+ 		this->a=a;\
+ 		this->b=b;\
+	 \}\
+	 void display_data()\
+ 	\{\
+ 		cout<<"\\n"<<a<<" + "<<b;\
+	 \}\
+	 friend Vector2D operator+(Vector2D n1,Vector2D n2);\
+	\
+\};\
+\
+Vector2D operator+(Vector2D n1,Vector2D n2)\
+	 \{\
+	 	Vector2D temp;\
+	 	temp.a=n1.a+n2.a;\
+	 	temp.b=n1.b+n2.b;\
+	 	return temp;\
+	 \}\
+int main() \
+\{\
+Vector2D n1,n2,n3;\
+n1.set_data(10,5);\
+n1.display_data();\
+n2.set_data(2,6);\
+n2.display_data();\
+n3=n1+n2;\
+cout<<"\\n------------";\
+n3.display_data();	\
+\
+\}\
+Question 6\
+#include<iostream>\
+using namespace std;\
+class Employee\
+\{\
+ protected:\
+ string name;\
+ string employee_id;\
+ public:\
+    Employee(string name ,string employee_id)\{\
+        this->name=name;\
+        this->employee_id=employee_id;\
+    \}\
+    void display_info()\{\
+        cout<<"Employee name:"<<name<<"\\nID:"<<employee_id<<endl;\
+    \}\
+    \
+\};\
+class Manager:public Employee\{\
+  int team_size;\
+  public:\
+    Manager(string name ,string employee_id,int team_size):Employee(name,employee_id)\{\
+        this->team_size=team_size;\
+    \}\
+    void display_info()\{\
+        Employee::display_info();\
+        cout<<"Team Size:"<<team_size;\
+    \}\
+\};\
+\
+int main() \
+\{\
+    string name, id;\
+    int teamSize;\
+    cout << "Enter Manager Name: ";\
+    getline(cin, name);\
+    cout << "Enter Employee ID: ";\
+    cin >> id;\
+    cout << "Enter Team Size: ";\
+    cin >> teamSize;\
+    Manager m(name, id, teamSize);\
+    m.display_info();\
+\
+\}\
+\
+Question 7\
+#include<iostream>\
+using namespace std;\
+class Person\
+\{\
+    private:\
+         string name;\
+         int age;\
+     public:\
+        Person(string name,int age)\{\
+             this->name=name;\
+             this->age=age;\
+        \}\
+        void display_info()\{\
+          cout<<"\\nname :"<<name<<"\\nage:"<<age<<endl;\
+        \}\
+ \
+    \
+\};\
+class student:public Person\{\
+  int student_id;\
+  public:\
+  student(string name,int age,int student_id):Person(name,age)\{\
+      this->student_id=student_id;\
+  \}\
+   void display_info()\{\
+          Person::display_info();\
+          cout<<"student_id :"<<student_id<<endl;\
+      \}\
+\};\
+class GraduateStudent:public student\{\
+  string thesis_title;\
+  public:\
+  GraduateStudent(string name,int age,int student_id,string thesis_title):student(name,age,student_id)\{\
+      this->thesis_title=thesis_title;\
+      \
+  \}\
+  void display_info()\{\
+          student::display_info();\
+          cout<<"thesis Title:"<<thesis_title<<endl;\
+      \}\
+\};\
+\
+int main() \
+\{\
+    GraduateStudent g1("Alice Johnson", 25, 456, "AI in Healthcare");\
+    g1.display_info();\
+\
+\}\
+Question 8\
+#include<iostream>\
+#include<vector>\
+using namespace std;\
+class Subscription\
+\{\
+    \
+     public:\
+        virtual int calculate_bill()=0;\
+\};\
+\
+class BasicSubscription:public Subscription\{\
+   public:\
+         int calculate_bill() override\{\
+            return 10;\
+         \}\
+\};\
+class PremiumSubscription:public Subscription\{\
+        int calculate_bill() override\{\
+            return 25;\
+        \}\
+\};\
+\
+int main() \
+\{\
+    vector<Subscription*> subscription;\
+    subscription.push_back(new BasicSubscription());\
+    subscription.push_back(new PremiumSubscription());\
+    for(int i=0;i<subscription.size();i++)\{\
+        int temp=subscription[i]->calculate_bill();\
+        cout<<"monthly bill subscription "<<i+1<<":$"<<temp<<endl;\
+    \}\
+    for(auto sub:subscription)\{\
+        delete sub;\
+    \}\
+\}\
+Question 9\
+#include<iostream>\
+#include<vector>\
+using namespace std;\
+class BankAccount\
+\{\
+    private:\
+    int balance;\
+    \
+     public:\
+       void deposit(double amount)\{\
+           balance+=amount;\
+           cout<<"depositing $"<<amount<<"..."<<endl;\
+       \}\
+       void show_balance()\{\
+           cout<<"current balance: "<<balance<<endl;\
+       \}\
+       friend void perform_audit(BankAccount& amount);\
+\};\
+\
+void perform_audit(BankAccount& account)\{\
+    cout<<"Audit performed.Audited Balance: &"<<account.balance<<endl;\
+\}\
+int main() \
+\{\
+    BankAccount account;\
+    cout<<"Initial Balance: 0"<<endl;\
+    account.deposit(500);\
+    account.show_balance();\
+    perform_audit(account);\
+\}\
+Question 10\
+#include<iostream>\
+#include<vector>\
+using namespace std;\
+class Document\
+\{\
+    private:\
+    int balance;\
+    \
+     public:\
+       virtual void print()=0;\
+\};\
+class PDFDocument:public Document\
+\{\
+    void print() override\{\
+        cout<<"Printing PDF Document...";\
+    \}\
+\};\
+class WordDocument:public Document\
+\{\
+    void print() override\{\
+        cout<<"\\nPrinting word Document...";\
+    \}\
+\};\
+int main() \
+\{\
+    Document *doc1=new PDFDocument();\
+    Document *doc2=new WordDocument();\
+    doc1->print();\
+    doc2->print();\
+    delete doc1;\
+    delete doc2;\
+    return 0;\
+\}\
+\
+}
